@@ -13,6 +13,8 @@ import html, pathlib, sys
 ROOT = pathlib.Path(__file__).parent
 sys.path.insert(0, str(ROOT / "produce"))
 import data as D  # noqa: E402
+sys.path.insert(0, str(ROOT))
+import sitekit as K  # noqa: E402
 
 SITE = "https://terrafrescatrading.com"
 WA_US = ("https://wa.me/19543523599?text=Hi%20Terra%20Fresca%20%E2%80%94%20I%27d%20like%20to"
@@ -30,7 +32,7 @@ def calendar(peak, available):
             "<p class='callegend'><b></b> Export window <b class='b2'></b> Also available</p>")
 
 
-def shell(title, desc, canonical, body):
+def shell(title, desc, canonical, body, extra_head=""):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -57,6 +59,8 @@ def shell(title, desc, canonical, body):
 <link rel="stylesheet" href="/blog/blog.css">
 <link rel="stylesheet" href="/scripts/languages.css">
 <script src="/scripts/languages.js" defer></script>
+<script src="/scripts/inquiry.js" defer></script>
+{extra_head}
 </head>
 <body>
 <header class="bhead">
@@ -91,7 +95,7 @@ def shell(title, desc, canonical, body):
       <a href="{WA_US}" target="_blank" rel="noopener">WhatsApp &#183; +1 954 352 3599</a>
     </div>
   </div>
-  <div class="fbot"><span>&#169; 2026 Terra Fresca Trading</span><span>Global produce trading &#183; Brazil</span></div>
+  <div class="fbot"><span>{K.TRADE_NAME}</span><span class="flegal">{K.LEGAL_LINKS}</span></div>
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <script>
@@ -286,11 +290,11 @@ def index_page():
 SERVICES = [('Fresh sourcing', 'We buy at the farm gate, not on the open market.', "We represent farms across Brazil and build the supply base around the programme rather than around one estate's capacity. That means naming the farms supplying you, giving you their GLOBALG.A.P. number so you can verify it yourself, and agreeing variety, calibre and brix as a specification rather than a hope."), ('Cold chain', 'Pre-cooling is the job, not an optimisation.', 'A reefer circulates air at a set temperature; it does not pull heat out of warm fruit. Pulp temperature is logged at loading and set-point through the voyage, and the download comes with the shipment rather than on request. Set-points are specified per programme — variety, maturity and transit time all move the right number.'), ('Ocean and air freight', 'Weekly reefer capacity, and air when the window is short.', 'We ship out of Santos, Itajai, Pecem and Natal and choose the port against the packhouse, not against habit — northeastern fruit going to Europe should not spend two days on a truck to Santos first. Same-week air lift via GRU for the lines and windows where a vessel will not make it.'), ('Customs and documentation', 'MAPA certification handled in-house, checked against the destination.', "Phytosanitary certification, additional declaration wording, certificate of origin and destination compliance sit with the same team that sourced the fruit. The document set is reviewed against your broker's requirements before the container loads rather than after it arrives.")]
 
 
-def simple(slug, title, desc, body):
+def simple(slug, title, desc, body, extra_head=""):
     d = ROOT / slug
     d.mkdir(parents=True, exist_ok=True)
     (d / "index.html").write_text(
-        shell(title, desc, f"{SITE}/{slug}/", body), encoding="utf-8")
+        shell(title, desc, f"{SITE}/{slug}/", body, extra_head), encoding="utf-8")
 
 
 def services_page():
@@ -355,14 +359,25 @@ def about_page():
            "and retail across Minas Gerais and Sao Paulo. Offices in Belo Horizonte and Boca Raton.", body)
 
 
+FORM_HEAD = '<link rel="stylesheet" href="/scripts/inquiry.css">'
+
+
 def contact_page():
+    form = K.inquiry_form(
+        "contact", products=[p["name"] for p in D.PRODUCTS],
+        heading="Send a trade inquiry",
+        intro="Tell us the line, the volume and where it needs to land. Your inquiry goes "
+              "straight to the trade desk, and we reply by email or WhatsApp.")
     body = ("<div class='masthead'><div class='mwrap'><p class='kick'>Terra Fresca &#183; Contact</p>"
             "<h1>Tell us what you need and when</h1>"
-            "<p class='lede'>The fastest route is WhatsApp. If you can include the line, the weekly "
-            "volume, the format and the window you need it in, we can usually answer the same day.</p>"
+            "<p class='lede'>Send the form below, or message us on WhatsApp. If you can include the "
+            "line, the weekly volume, the format and the window you need it in, we can usually answer "
+            "the same day.</p>"
             "</div></div>"
             "<main class='prod'>"
-            "<div class='pgrid'>"
+            "<div class='cgrid'>"
+            f"<div class='cform'>{form}</div>"
+            "<aside class='cside'>"
             "<section class='pblock'><h2>Brazil</h2>"
             "<p>Av. Pres. Ant&#244;nio Carlos, 4048 &#8212; Pampulha<br>Belo Horizonte &#8212; MG<br>31270-000</p>"
             "<div class='bcta'><a class='bbtn solid' href='https://wa.me/5531987770220' target='_blank' "
@@ -370,10 +385,11 @@ def contact_page():
             "<section class='pblock'><h2>United States</h2>"
             "<p>433 Plaza Real, Suite 275<br>Boca Raton, FL 33432</p>"
             "<div class='bcta'><a class='bbtn solid' href='" + WA_US + "' target='_blank' "
-            "rel='noopener'>WhatsApp +1 954 352 3599</a></div></section></div>"
+            "rel='noopener'>WhatsApp +1 954 352 3599</a></div></section>"
             "<section class='pblock'><h2>By email</h2>"
             "<p><a href='mailto:trade@terrafrescatrading.com'>trade@terrafrescatrading.com</a><br>"
             "Monday to Friday, 8:00&#8211;18:00 BRT</p></section>"
+            "</aside></div>"
             "<section class='pblock volume'><h2>What to include</h2>"
             "<p>An enquiry we can answer immediately usually has four things in it:</p>"
             "<ul class='pills alt'><li>The line and variety</li><li>Weekly volume</li>"
@@ -381,8 +397,205 @@ def contact_page():
             "<p class='sm'>If you are not sure on format or calibre, say so &#8212; that is a "
             "conversation, not a blocker.</p></section></main>")
     simple("contact", "Contact Terra Fresca Trading — Brazil and United States",
-           "Talk to Terra Fresca on WhatsApp or by email. Offices in Belo Horizonte, Minas Gerais "
-           "and Boca Raton, Florida.", body)
+           "Send Terra Fresca a trade inquiry, or talk to us on WhatsApp or by email. Offices in "
+           "Belo Horizonte, Minas Gerais and Boca Raton, Florida.", body, FORM_HEAD)
+
+
+# ---------------------------------------------------------------- legal pages
+LEGAL_UPDATED = "22 December 2026"
+ENTITY = ("Terra Fresca Trading is a trade name of Bash Construction Group LLC, "
+          "433 Plaza Real, Suite 275, Boca Raton, FL 33432, United States")
+
+
+def legal(slug, kick, h1, lede, sections, title, desc):
+    toc = "".join(f"<li><a href='#{sid}'>{html.escape(h)}</a></li>" for sid, h, _ in sections)
+    secs = "".join(f"<section class='lsec' id='{sid}'><h2>{html.escape(h)}</h2>{b}</section>"
+                   for sid, h, b in sections)
+    body = ("<div class='masthead'><div class='mwrap'>"
+            f"<p class='kick'>Terra Fresca &#183; {kick}</p><h1>{h1}</h1>"
+            f"<p class='lede'>{lede}</p>"
+            f"<p class='lupd'>Last updated {LEGAL_UPDATED}</p></div></div>"
+            "<main class='legal'>"
+            f"<nav class='ltoc' aria-label='On this page'><p class='kick'>On this page</p><ol>{toc}</ol></nav>"
+            f"<article class='ldoc'>{secs}</article></main>")
+    simple(slug, title, desc, body)
+
+
+def privacy_page():
+    S = [
+        ("who", "Who we are",
+         f"<p>{ENTITY} (&#8220;Terra Fresca&#8221;, &#8220;we&#8221;, &#8220;us&#8221;). We buy fresh "
+         "fruit and vegetables from growers in Brazil and sell them wholesale to importers, distributors "
+         "and retailers. We are the controller of the personal information described here. We also "
+         "work from Av. Pres. Ant&#244;nio Carlos, 4048, Pampulha, Belo Horizonte &#8212; MG, "
+         "31270-000, Brazil.</p>"
+         "<p>Questions about this policy or your information: "
+         "<a href='mailto:trade@terrafrescatrading.com'>trade@terrafrescatrading.com</a>.</p>"),
+        ("collect", "What we collect",
+         "<p>We collect only what you send us and what we need to answer and trade with you:</p>"
+         "<ul>"
+         "<li><b>Inquiry forms on this website:</b> your name, company, country, email address, "
+         "phone or WhatsApp number, the products you are interested in, estimated volume, destination "
+         "port or airport and your message. We also record the page you sent it from, the date and "
+         "time, and the consent notice shown next to the Submit button.</li>"
+         "<li><b>Email, WhatsApp and text messages:</b> your contact details and whatever you write "
+         "to us, including attachments such as specifications or purchase orders.</li>"
+         "<li><b>Business dealings:</b> the details needed to quote, contract, invoice, ship and clear "
+         "an order: company and billing details, delivery addresses, consignee and notify-party "
+         "details, payment records and shipping documents.</li>"
+         "<li><b>Technical information:</b> when you visit the site, our hosting provider processes "
+         "your IP address and browser details to deliver the page and protect it from abuse. If you "
+         "arrive from an advertisement or a campaign link, we keep the campaign tags of that link "
+         "(for example utm_source) with your inquiry so we know how you found us.</li>"
+         "</ul>"
+         "<p>We do not ask for, and ask you not to send, sensitive personal information.</p>"),
+        ("use", "How we use it",
+         "<ul>"
+         "<li>To answer your inquiry and send quotations, availability and samples information.</li>"
+         "<li>To arrange, document and deliver orders: contracts, invoices, payment, phytosanitary and "
+         "customs paperwork, freight and shipment updates.</li>"
+         "<li>To contact you by email, phone, WhatsApp or text message about your request and your "
+         "orders (see our <a href='/sms-terms/'>Texting (SMS) Terms</a>).</li>"
+         "<li>To keep business, tax and customs records the law requires.</li>"
+         "<li>To keep the site and our systems secure and to stop spam and fraud.</li>"
+         "</ul>"
+         "<p>Legal bases (for LGPD and GDPR purposes): taking steps at your request before a contract "
+         "and performing it; our legitimate interest in answering and developing trade inquiries; "
+         "compliance with legal obligations; and your consent where we ask for it, which you can "
+         "withdraw at any time.</p>"),
+        ("sms", "Text messages and mobile information",
+         "<p>If you give us a mobile number, we use it only to message you about your request, "
+         "quotations, scheduling, orders, payments and shipments. Reply STOP to any text to opt "
+         "out and HELP for help. Full details are in our <a href='/sms-terms/'>Texting (SMS) Terms</a>.</p>"
+         "<p class='lnote'><b>No mobile information will be shared with third parties or affiliates for "
+         "marketing or promotional purposes. Text messaging originator opt-in data and consent will "
+         "not be shared with any third parties.</b></p>"),
+        ("share", "Who we share it with",
+         "<p>We do not sell personal information, and we do not share it for anyone else&#8217;s "
+         "marketing. We share it only as needed to do business with you:</p>"
+         "<ul>"
+         "<li><b>Service providers</b> who work on our behalf under confidentiality and data-protection "
+         "terms: website hosting and security, our customer-records and messaging platform (which "
+         "stores inquiries and sends our emails and texts), email, WhatsApp and telephone carriers, "
+         "and accounting.</li>"
+         "<li><b>Parties to your shipment</b> when an order requires it: growers and packhouses, "
+         "freight forwarders, shipping lines and airlines, customs brokers, inspection and certification "
+         "bodies, insurers and banks.</li>"
+         "<li><b>Authorities</b> when the law requires it, such as customs, tax and phytosanitary "
+         "authorities in Brazil, the United States or the destination country.</li>"
+         "</ul>"
+         "<p>The text-messaging restriction in the section above applies to all of these.</p>"),
+        ("transfer", "International transfers",
+         "<p>We work between Brazil, the United States and our buyers&#8217; countries, so your "
+         "information may be processed in any of them. When we transfer personal information out of "
+         "Brazil or the European Economic Area we rely on the transfer mechanisms the law allows, such "
+         "as the need to perform a contract with you or standard contractual clauses with providers.</p>"),
+        ("retain", "How long we keep it",
+         "<ul>"
+         "<li>Inquiries that do not become business: up to 24 months after our last contact, then "
+         "deleted.</li>"
+         "<li>Customer, contract, invoice and shipping records: as long as the law requires for tax, "
+         "customs and accounting purposes (generally 5 to 10 years).</li>"
+         "<li>Records of text-message consent and opt-outs: as long as we may message you and for "
+         "up to 5 years afterwards, so we can show we respected your choice.</li>"
+         "</ul>"),
+        ("rights", "Your rights",
+         "<p>Wherever you are, you can ask us to:</p>"
+         "<ul><li>confirm whether we hold information about you and give you a copy;</li>"
+         "<li>correct information that is wrong or incomplete;</li>"
+         "<li>delete information, or anonymise or block it, where we no longer need it or hold it "
+         "unlawfully;</li>"
+         "<li>tell you who we have shared it with;</li>"
+         "<li>move it to another provider (portability);</li>"
+         "<li>stop using it for a purpose you object to, or withdraw consent you gave.</li></ul>"
+         "<p><b>Brazil (LGPD, Lei 13.709/2018):</b> these include the rights in article 18. You can "
+         "also complain to the Autoridade Nacional de Prote&#231;&#227;o de Dados (ANPD).</p>"
+         "<p><b>European Economic Area and United Kingdom (GDPR / UK GDPR):</b> you also have the "
+         "right to restrict processing and to complain to your local data protection authority.</p>"
+         "<p><b>United States:</b> residents of states with consumer privacy laws can make the same "
+         "requests. We do not sell or share personal information for targeted advertising.</p>"
+         "<p>To make a request, email <a href='mailto:trade@terrafrescatrading.com'>"
+         "trade@terrafrescatrading.com</a> with the subject &#8220;Privacy request&#8221;. We may ask "
+         "you to confirm your identity, and we answer within 15 days, or sooner where the law "
+         "requires. This mailbox also acts as our contact for the data protection officer "
+         "(encarregado) under the LGPD.</p>"),
+        ("cookies", "Cookies and similar tools",
+         "<p>This site does not use advertising cookies. It stores small items in your browser so it "
+         "works: your chosen language (the translation service sets this when you choose a language) "
+         "and the campaign link you arrived from, kept for up to 90 days. Fonts are loaded from Google "
+         "Fonts and on-demand translation is provided by GTranslate, so those services receive your "
+         "IP address when they deliver their files. You can clear these items in your browser "
+         "settings at any time.</p>"),
+        ("security", "Security",
+         "<p>The site is served only over HTTPS. Inquiries are sent encrypted to our records platform "
+         "and access is limited to the people who handle your request. No system is perfectly secure; "
+         "if we learn of a breach that affects you we will tell you and the authorities as the law "
+         "requires.</p>"),
+        ("children", "Children",
+         "<p>This is a business-to-business site. It is not meant for children and we do not knowingly "
+         "collect information from anyone under 18.</p>"),
+        ("changes", "Changes to this policy",
+         "<p>We will post any change on this page with a new &#8220;last updated&#8221; date. If a change "
+         "is significant we will tell you by email before it applies to information we already hold.</p>"),
+        ("contact", "Contact",
+         "<p>Terra Fresca Trading (Bash Construction Group LLC)<br>433 Plaza Real, Suite 275, Boca Raton, "
+         "FL 33432, United States<br>Av. Pres. Ant&#244;nio Carlos, 4048, Pampulha, Belo Horizonte "
+         "&#8212; MG, 31270-000, Brazil<br><a href='mailto:trade@terrafrescatrading.com'>"
+         "trade@terrafrescatrading.com</a></p>"),
+    ]
+    legal("privacy", "Privacy", "Privacy Policy",
+          "What we collect when you contact Terra Fresca Trading, why, who sees it, how long we keep "
+          "it and how to reach us about it.", S,
+          "Privacy Policy | Terra Fresca Trading",
+          "How Terra Fresca Trading handles information from inquiry forms, email, WhatsApp and "
+          "text messages, and your rights under the LGPD and GDPR.")
+
+
+def sms_terms_page():
+    S = [
+        ("program", "Program",
+         "<p><b>Program name:</b> Terra Fresca Trading order and shipment updates.</p>"
+         f"<p>{ENTITY}. This program sends text messages to buyers and business contacts who ask us "
+         "for a quotation or who trade with us.</p>"),
+        ("messages", "What we send",
+         "<p>Messages are about your own request and orders only:</p>"
+         "<ul><li>replies to your inquiry;</li><li>quotations and availability;</li>"
+         "<li>scheduling of calls, samples and inspections;</li>"
+         "<li>order confirmations and payment updates;</li>"
+         "<li>shipment updates such as loading, departure, arrival and documents.</li></ul>"
+         "<p>We do not send marketing or promotional texts under this program.</p>"),
+        ("optin", "How you join",
+         "<p>You join by sending our website inquiry form with your mobile number. The notice next to "
+         "the Submit button reads: &#8220;" + K.SMS_NOTICE + "&#8221; You can also join by texting us "
+         "first or by asking us in writing to text you. Consent is not a condition of buying from us.</p>"),
+        ("frequency", "Message frequency and cost",
+         "<p>Message frequency varies with your inquiry and orders. Msg &amp; data rates may apply, "
+         "according to your mobile plan.</p>"),
+        ("stop", "Opting out and help",
+         "<p><b>Reply STOP to opt out, HELP for help.</b> When you reply STOP (or END, CANCEL, "
+         "UNSUBSCRIBE or QUIT) we send one message confirming you are unsubscribed and then stop "
+         "texting that number. To join again, reply START or ask us.</p>"
+         "<p>Reply HELP for help, or contact <a href='mailto:trade@terrafrescatrading.com'>"
+         "trade@terrafrescatrading.com</a>.</p>"),
+        ("carriers", "Carriers",
+         "<p>Carriers are not liable for delayed or undelivered messages. Delivery depends on your "
+         "carrier and network coverage.</p>"),
+        ("privacy", "Privacy",
+         "<p>Your number and messages are handled under our <a href='/privacy/'>Privacy Policy</a>. "
+         "No mobile information will be shared with third parties or affiliates for marketing or "
+         "promotional purposes. Text messaging originator opt-in data and consent will not be shared "
+         "with any third parties.</p>"),
+        ("support", "Support",
+         "<p>Email <a href='mailto:trade@terrafrescatrading.com'>trade@terrafrescatrading.com</a>, "
+         "Monday to Friday, 8:00&#8211;18:00 BRT.</p>"
+         "<p>We may update these terms; the current version is always on this page.</p>"),
+    ]
+    legal("sms-terms", "Texting terms", "Texting (SMS) Terms",
+          "How text messages from Terra Fresca Trading work: what we send, how often, and how to stop "
+          "them at any time.", S,
+          "Texting (SMS) Terms | Terra Fresca Trading",
+          "Terra Fresca Trading order and shipment updates by text message: what we send, message "
+          "frequency, Msg & data rates, Reply STOP to opt out, HELP for help.")
 
 
 def main():
@@ -395,6 +608,8 @@ def main():
     services_page()
     about_page()
     contact_page()
+    privacy_page()
+    sms_terms_page()
     print(f"produce: {len(D.PRODUCTS)} product pages, {n} type pages, + index")
 
 

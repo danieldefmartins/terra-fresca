@@ -230,3 +230,46 @@ a.colour .go{display:block;margin-top:12px;font:500 10px/1 var(--mono);letter-sp
 .crumb span{color:var(--ink)}
 .srv .kick{margin-bottom:10px}
 .srv .lede{margin:0 0 12px;font-size:clamp(17px,1.5vw,20px)}
+
+/* ---------------- legal line in the footer ---------------- */
+.fbot .flegal{display:flex;flex-wrap:wrap;gap:6px 20px}
+.fbot a{color:var(--ink);text-underline-offset:3px;display:inline-block;padding:8px 0}
+.fbot a:hover{color:var(--mango)}
+
+/* ---------------- contact: form beside the offices ---------------- */
+.cgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(26px,4vw,56px);
+  align-items:start;margin-bottom:clamp(30px,5vh,56px)}
+.cside{padding-top:6px}
+.cside .pblock{margin-bottom:clamp(22px,3.4vh,34px)}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
+
+/* ---------------- legal pages (privacy, texting terms) ---------------- */
+.lupd{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:#A9BCCB;margin-top:clamp(20px,3vh,30px)}
+.legal{max-width:1180px;margin:0 auto;padding:clamp(34px,6vh,70px) clamp(18px,5vw,64px) 90px;
+  display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.ltoc{position:sticky;top:96px}
+.ltoc ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px;counter-reset:l}
+.ltoc li{counter-increment:l}
+.ltoc a{display:flex;gap:10px;padding:7px 0;font-size:14px;line-height:1.35;color:var(--ink-soft);
+  text-decoration:none}
+.ltoc a::before{content:counter(l,decimal-leading-zero);font:500 11px/1.6 var(--mono);color:var(--mango)}
+.ltoc a:hover{color:var(--ink)}
+.ldoc{max-width:70ch;min-width:0}
+.lsec{padding:0 0 clamp(24px,3.6vh,36px);margin-bottom:clamp(24px,3.6vh,36px);
+  border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.lsec:last-child{border-bottom:0}
+.lsec h2{font-size:clamp(20px,2vw,26px);font-weight:800;line-height:1.2;margin-bottom:12px}
+.lsec p,.lsec li{font-size:16.5px;line-height:1.65}
+.lsec p{margin-bottom:12px}
+.lsec ul{padding-left:20px;margin:0 0 12px}
+.lsec li{margin-bottom:8px}
+.lsec a{color:var(--leaf-deep);text-underline-offset:3px}
+.lsec a:hover{color:var(--mango)}
+.lnote{background:var(--paper-dim);border-left:4px solid var(--mango);padding:14px 18px}
+@media(max-width:900px){
+  .legal{grid-template-columns:1fr}
+  .ltoc{position:static;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .ltoc ol{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+}
+@media(max-width:560px){.ltoc ol{grid-template-columns:1fr}}

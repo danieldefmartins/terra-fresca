@@ -19,9 +19,11 @@ lists, tables, bold/italic, links, blockquotes. That is deliberate: a tiny
 converter with no dependencies is easier to trust than a general one, and the
 articles are written to fit it.
 """
-import html, pathlib, re, datetime
+import html, pathlib, re, datetime, sys
 
 ROOT = pathlib.Path(__file__).parent
+sys.path.insert(0, str(ROOT))
+import sitekit as K  # noqa: E402
 POSTS = ROOT / "blog" / "posts"
 SITE = "https://terrafrescatrading.com"
 WA_US = ("https://wa.me/19543523599?text=Hi%20Terra%20Fresca%20%E2%80%94%20I%27d%20like%20to"
@@ -129,6 +131,7 @@ def shell(title, desc, canonical, body, extra_ld=""):
 {extra_ld}
 <link rel="stylesheet" href="/scripts/languages.css">
 <script src="/scripts/languages.js" defer></script>
+<script src="/scripts/inquiry.js" defer></script>
 </head>
 <body>
 <header class="bhead">
@@ -168,8 +171,8 @@ def shell(title, desc, canonical, body, extra_ld=""):
     </div>
   </div>
   <div class="fbot">
-    <span>&#169; 2026 Terra Fresca Trading</span>
-    <span>Global produce trading &#183; Brazil</span>
+    <span>{K.TRADE_NAME}</span>
+    <span class="flegal">{K.LEGAL_LINKS}</span>
   </div>
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
@@ -254,7 +257,8 @@ def main():
 
     urls = [(f"{SITE}/", "1.0", None), (f"{SITE}/produce/", "0.9", None),
             (f"{SITE}/services/", "0.9", None), (f"{SITE}/about/", "0.8", None),
-            (f"{SITE}/contact/", "0.8", None), (f"{SITE}/blog/", "0.8", None)]
+            (f"{SITE}/contact/", "0.8", None), (f"{SITE}/blog/", "0.8", None),
+            (f"{SITE}/privacy/", "0.3", None), (f"{SITE}/sms-terms/", "0.3", None)]
     # the produce portal is generated separately; read its slugs so one sitemap
     # covers the whole site rather than only the blog
     try:

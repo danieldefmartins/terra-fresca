@@ -72,6 +72,11 @@ def frames(m):
 src = re.sub(r"\{\{A:([\w-]+)\}\}", asset, src)
 src = re.sub(r"\{\{V:([\w-]+)\}\}", video, src)
 src = re.sub(r"\{\{FRAMES:([\w-]+)\}\}", frames, src)
+sys.path.insert(0, str(root))
+import sitekit as K  # noqa: E402
+src = src.replace("{{INQUIRY_SHORT}}", K.inquiry_form(
+    "home", heading="Request a quotation", heading_tag="h3"))
+src = src.replace("{{TRADE_NAME}}", K.TRADE_NAME).replace("{{LEGAL_LINKS}}", K.LEGAL_LINKS)
 src = src.replace("{{LAND}}", (root / "assets" / "landbits.txt").read_text().strip())
 
 out = root / "index.html"
