@@ -8,3 +8,4 @@ assets/seq/
 render/out/
 
 __pycache__/
+.wrangler/

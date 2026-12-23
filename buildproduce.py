@@ -17,8 +17,7 @@ sys.path.insert(0, str(ROOT))
 import sitekit as K  # noqa: E402
 
 SITE = "https://terrafrescatrading.com"
-WA_US = ("https://wa.me/19543523599?text=Hi%20Terra%20Fresca%20%E2%80%94%20I%27d%20like%20to"
-         "%20talk%20about%20sourcing%20fruit%20from%20Brazil.")
+CALL_US = "tel:+17546636543"
 
 
 def calendar(peak, available):
@@ -92,7 +91,7 @@ def shell(title, desc, canonical, body, extra_head=""):
       <span>Av. Pres. Ant&#244;nio Carlos, 4048<br>Pampulha, Belo Horizonte &#8212; MG<br>31270-000</span>
       <span class="off">United States</span>
       <span>433 Plaza Real, Suite 275<br>Boca Raton, FL 33432</span>
-      <a href="{WA_US}" target="_blank" rel="noopener">WhatsApp &#183; +1 954 352 3599</a>
+      <a href="{CALL_US}">Call &#183; <span data-tf-phone>+1 754-663-6543</span></a>
     </div>
   </div>
   <div class="fbot"><span>{K.TRADE_NAME}</span><span class="flegal">{K.LEGAL_LINKS}</span></div>
@@ -148,7 +147,7 @@ def product_page(p):
     <p class='latin'>{html.escape(p['latin'])}</p>
     <p class='lede'>{html.escape(p['blurb'])}</p>
     <div class='bcta'>
-      <a class='bbtn solid' href='{WA_US}' target='_blank' rel='noopener'>Ask about {html.escape(p['name'].lower())}</a>
+      <a class='bbtn solid' href='{CALL_US}'>Ask about {html.escape(p['name'].lower())}</a>
       <a class='bbtn' href='mailto:trade@terrafrescatrading.com'>Request a quote</a>
     </div>
   </div>
@@ -193,7 +192,7 @@ def product_page(p):
   the calibre and the format you need, and the window you need it in, and we will tell you what
   Brazil can actually deliver against it.</p>
   <div class='bcta'>
-    <a class='bbtn solid' href='{WA_US}' target='_blank' rel='noopener'>Tell us your programme</a>
+    <a class='bbtn solid' href='{CALL_US}'>Tell us your programme</a>
   </div>
 </section>
 
@@ -223,7 +222,7 @@ def variant_page(parent, v):
     <h1>{html.escape(v['name'])}</h1>
     <p class='lede'>{html.escape(v['blurb'])}</p>
     <div class='bcta'>
-      <a class='bbtn solid' href='{WA_US}' target='_blank' rel='noopener'>Ask about {html.escape(v['name'].lower())}</a>
+      <a class='bbtn solid' href='{CALL_US}'>Ask about {html.escape(v['name'].lower())}</a>
       <a class='bbtn' href='mailto:trade@terrafrescatrading.com'>Request a quote</a>
     </div>
   </div>
@@ -242,7 +241,7 @@ def variant_page(parent, v):
 <section class='pblock volume'><h2>Volume and packing</h2>
   <p>Volume is agreed per programme rather than quoted from a list. Tell us the weekly quantity,
   the calibre and the format you need, and the window you need it in.</p>
-  <div class='bcta'><a class='bbtn solid' href='{WA_US}' target='_blank' rel='noopener'>Tell us your programme</a></div>
+  <div class='bcta'><a class='bbtn solid' href='{CALL_US}'>Tell us your programme</a></div>
 </section>
 <nav class='pnext'><h2>Other {html.escape(parent['name'].lower())} types</h2><div class='cards'>{"".join(
   f"<a class='card' href='/produce/{parent['slug']}/{o['slug']}/'><span class='kick'>{html.escape(parent['tag'])}</span>"
@@ -275,7 +274,7 @@ def index_page():
             "<section class='pblock volume'><h2>Not seeing a line?</h2>"
             "<p>Brazil grows a great deal more than this. If you need something that is not listed, "
             "tell us the specification and the window and we will find out whether it can be done.</p>"
-            f"<div class='bcta'><a class='bbtn solid' href='{WA_US}' target='_blank' rel='noopener'>Ask us</a></div>"
+            f"<div class='bcta'><a class='bbtn solid' href='{CALL_US}'>Ask us</a></div>"
             "</section></main>")
     (ROOT / "produce" / "index.html").write_text(
         shell("Brazilian fresh produce — varieties, seasons and availability | Terra Fresca",
@@ -347,8 +346,8 @@ def about_page():
             "Belo Horizonte &#8212; MG, 31270-000<br><a href='https://wa.me/5531987770220' "
             "target='_blank' rel='noopener'>WhatsApp +55 31 98777-0220</a></p></div>"
             "<div><p class='kick'>United States</p><p>433 Plaza Real, Suite 275<br>"
-            "Boca Raton, FL 33432<br><a href='https://wa.me/19543523599' target='_blank' "
-            "rel='noopener'>WhatsApp +1 954 352 3599</a></p></div></div></section>"
+            "Boca Raton, FL 33432<br><a href='tel:+17546636543'>"
+            "Call <span data-tf-phone>+1 754-663-6543</span></a></p></div></div></section>"
             "<section class='pblock volume'><h2>Start a programme</h2>"
             "<p>Tell us the line, the weekly volume, the format and the window. We will tell you "
             "what Brazil can actually deliver against it.</p>"
@@ -384,8 +383,8 @@ def contact_page():
             "rel='noopener'>WhatsApp +55 31 98777-0220</a></div></section>"
             "<section class='pblock'><h2>United States</h2>"
             "<p>433 Plaza Real, Suite 275<br>Boca Raton, FL 33432</p>"
-            "<div class='bcta'><a class='bbtn solid' href='" + WA_US + "' target='_blank' "
-            "rel='noopener'>WhatsApp +1 954 352 3599</a></div></section>"
+            "<div class='bcta'><a class='bbtn solid' href='" + CALL_US + "'>"
+            "Call <span data-tf-phone>+1 754-663-6543</span></a></div></section>"
             "<section class='pblock'><h2>By email</h2>"
             "<p><a href='mailto:trade@terrafrescatrading.com'>trade@terrafrescatrading.com</a><br>"
             "Monday to Friday, 8:00&#8211;18:00 BRT</p></section>"

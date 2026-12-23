@@ -2,8 +2,8 @@
  *
  * Every inquiry goes straight to the trade desk's lead inbox through its public
  * form API (signed form token, then a direct submit). Nothing is ever lost
- * silently: if the inbox cannot be reached, the visitor gets WhatsApp and email
- * links that already carry what they typed.
+ * silently: if the inbox cannot be reached, the visitor gets a call button and an
+ * email link that already carries what they typed.
  *
  *   GET  {API}/public/website/forms/{SLUG}   -> signed token + live form definition
  *   POST {API}/public/website/direct-submit  -> the inquiry (idempotent key, honeypot)
@@ -18,7 +18,15 @@
   const SLUG = 'terra-fresca-trading-inquiry';
   const WORKSPACE = 'c0e4c4dc-528d-4884-8c91-1d484968592a';
   const EMAIL = 'trade@terrafrescatrading.com';
-  const WA = '19543523599';
+  // Calls only. The page's own tel: link carries the visitor's country number (the
+  // Worker swaps it for Canada); the US number is the default.
+  function callNumber() {
+    const a = document.querySelector('a[href^="tel:+"]');
+    const tel = (a && a.getAttribute('href').slice(4)) || '+17546636543';
+    const d = tel.replace(/\D/g, '');
+    const text = d.length === 11 && d[0] === '1' ? `+1 ${d.slice(1, 4)}-${d.slice(4, 7)}-${d.slice(7)}` : tel;
+    return {tel, text};
+  }
   const NOTICE = 'By submitting this form, you agree to receive text messages from Terra Fresca Trading about your request (quotes, scheduling, order and shipment updates). Message frequency varies. Msg & data rates may apply. Reply STOP to opt out. We will never sell or share your information.';
   // The wording a new form starts with, in case the form's notice was left at its default.
   const NOTICE_DEFAULT = 'By submitting this form, you agree to receive text messages from Terra Fresca Trading about your request (quotes, scheduling, project updates). Message frequency varies. Msg & data rates may apply. Reply STOP to opt out. We will never sell or share your information.';
@@ -227,10 +235,11 @@
           el('email').focus();
         } else {
           const text = encodeURIComponent('Hi Terra Fresca, I sent an inquiry on your website:\n\n' + summary(v));
+          const call = callNumber();
           status.className = 'tf-status is-error';
           status.innerHTML = '<p><b>We couldn’t send that from here.</b> Your details are still in the form. ' +
             'Send them to the trade desk directly instead:</p><p class="tf-alt">' +
-            `<a class="tf-alt-btn" href="https://wa.me/${WA}?text=${text}" target="_blank" rel="noopener">Send on WhatsApp</a>` +
+            `<a class="tf-alt-btn" href="tel:${call.tel}">Call ${call.text}</a>` +
             `<a class="tf-alt-btn" href="mailto:${EMAIL}?subject=${encodeURIComponent('Trade inquiry' + (v.company ? ' — ' + v.company : ''))}&body=${text}">Send by email</a></p>`;
           status.hidden = false;
           status.focus();

@@ -26,8 +26,7 @@ sys.path.insert(0, str(ROOT))
 import sitekit as K  # noqa: E402
 POSTS = ROOT / "blog" / "posts"
 SITE = "https://terrafrescatrading.com"
-WA_US = ("https://wa.me/19543523599?text=Hi%20Terra%20Fresca%20%E2%80%94%20I%27d%20like%20to"
-         "%20talk%20about%20sourcing%20fruit%20from%20Brazil.")
+CALL_US = "tel:+17546636543"
 
 
 # ----------------------------------------------------------------- markdown
@@ -167,7 +166,7 @@ def shell(title, desc, canonical, body, extra_ld=""):
       <a href="https://wa.me/5531987770220?text=Ol%C3%A1%20Terra%20Fresca%20%E2%80%94%20gostaria%20de%20falar%20sobre%20exporta%C3%A7%C3%A3o%20de%20frutas." target="_blank" rel="noopener">WhatsApp &#183; +55 31 98777-0220</a>
       <span class="off">United States</span>
       <span>433 Plaza Real, Suite 275<br>Boca Raton, FL 33432</span>
-      <a href="{WA_US}" target="_blank" rel="noopener">WhatsApp &#183; +1 954 352 3599</a>
+      <a href="{CALL_US}">Call &#183; <span data-tf-phone>+1 754-663-6543</span></a>
     </div>
   </div>
   <div class="fbot">

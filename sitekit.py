@@ -78,11 +78,11 @@ def inquiry_form(uid, products=None, heading="Request a quotation", heading_tag=
 <p class="tf-consent"><span class="tf-consent-text">{SMS_NOTICE}</span> <a href="/privacy/">Privacy Policy</a> &#183; <a href="/sms-terms/">Texting Terms</a></p>
 </div>
 <div class="tf-status" role="alert" tabindex="-1" hidden></div>
-<noscript><p class="tf-status is-error">This form needs JavaScript. Email <a href="mailto:trade@terrafrescatrading.com">trade@terrafrescatrading.com</a> or message us on <a href="https://wa.me/19543523599">WhatsApp</a>.</p></noscript>
+<noscript><p class="tf-status is-error">This form needs JavaScript. Email <a href="mailto:trade@terrafrescatrading.com">trade@terrafrescatrading.com</a> or call us at <a href="tel:+17546636543"><span data-tf-phone>+1 754-663-6543</span></a>.</p></noscript>
 </form>
 <div class="tf-done" tabindex="-1" hidden>
 <div class="tf-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <h3>Thank you, <span class="tf-done-name"></span>. Your inquiry is with the trade desk.</h3>
-<p>We reply by email or WhatsApp, Monday to Friday, 8:00&#8211;18:00 BRT. If it is urgent, message us on <a href="https://wa.me/19543523599" target="_blank" rel="noopener">WhatsApp +1 954 352 3599</a>.</p>
+<p>We reply by email or WhatsApp, Monday to Friday, 8:00&#8211;18:00 BRT. If it is urgent, call us at <a href="tel:+17546636543"><span data-tf-phone>+1 754-663-6543</span></a>.</p>
 </div>
 </div>"""
