@@ -91,7 +91,7 @@ def shell(title, desc, canonical, body, extra_head=""):
       <span>Av. Pres. Ant&#244;nio Carlos, 4048<br>Pampulha, Belo Horizonte &#8212; MG<br>31270-000</span>
       <span class="off">United States</span>
       <span>433 Plaza Real, Suite 275<br>Boca Raton, FL 33432</span>
-      <a href="{CALL_US}">Call &#183; <span data-tf-phone>+1 754-663-6543</span></a>
+      <a href="{CALL_US}">Call &#183; <bdi data-tf-phone>+1 754-663-6543</bdi></a>
     </div>
   </div>
   <div class="fbot"><span>{K.TRADE_NAME}</span><span class="flegal">{K.LEGAL_LINKS}</span></div>
@@ -347,7 +347,7 @@ def about_page():
             "target='_blank' rel='noopener'>WhatsApp +55 31 98777-0220</a></p></div>"
             "<div><p class='kick'>United States</p><p>433 Plaza Real, Suite 275<br>"
             "Boca Raton, FL 33432<br><a href='tel:+17546636543'>"
-            "Call <span data-tf-phone>+1 754-663-6543</span></a></p></div></div></section>"
+            "Call <bdi data-tf-phone>+1 754-663-6543</bdi></a></p></div></div></section>"
             "<section class='pblock volume'><h2>Start a programme</h2>"
             "<p>Tell us the line, the weekly volume, the format and the window. We will tell you "
             "what Brazil can actually deliver against it.</p>"
@@ -384,7 +384,7 @@ def contact_page():
             "<section class='pblock'><h2>United States</h2>"
             "<p>433 Plaza Real, Suite 275<br>Boca Raton, FL 33432</p>"
             "<div class='bcta'><a class='bbtn solid' href='" + CALL_US + "'>"
-            "Call <span data-tf-phone>+1 754-663-6543</span></a></div></section>"
+            "Call <bdi data-tf-phone>+1 754-663-6543</bdi></a></div></section>"
             "<section class='pblock'><h2>By email</h2>"
             "<p><a href='mailto:trade@terrafrescatrading.com'>trade@terrafrescatrading.com</a><br>"
             "Monday to Friday, 8:00&#8211;18:00 BRT</p></section>"
